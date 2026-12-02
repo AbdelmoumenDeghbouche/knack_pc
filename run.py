@@ -136,8 +136,12 @@ def glyph_mounts(env, probe, game, out):
         print(f'Glyphs: {error}; the game keeps its own button icons', flush=True)
         return [], None
     if not mounts:
+        found = [name for name in glyphs.WADS if (Path(game) / name).is_file()]  # #32: which case it is
         print('Glyphs: a PlayStation controller, the game keeps its own button icons' if style == 'playstation'
-              else 'Glyphs: no button icons found in this game folder', flush=True)
+              else f'Glyphs: none of the button icons this port knows are in {", ".join(found)} (another game '
+                   'version or region?); the game keeps its own' if found
+              else f'Glyphs: no {glyphs.WADS[0]} in this game folder; the game keeps its own button icons',
+              flush=True)
         return [], None
     print(f'Glyphs: {style}{f" ({name})" if name else ""}, on copies in {Path(out) / "glyphs"}; game files untouched',
           flush=True)
