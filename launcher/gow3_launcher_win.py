@@ -65,7 +65,7 @@ NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 NEW_GROUP = {} if WINDOWS else {'start_new_session': True}
 UI_FONT, MONO_FONT, SERIF_FONT = 'Segoe UI', 'Consolas', 'Georgia'
 # This build; GitHub release tags are v<VERSION>.
-VERSION = '0.1.12'
+VERSION = '0.1.16'
 RELEASES_API = 'https://api.github.com/repos/AbdelmoumenDeghbouche/knack_pc/releases/latest'
 RELEASES_PAGE = 'https://github.com/AbdelmoumenDeghbouche/knack_pc/releases/latest'
 # The support box (Launcher.support_popup), as the README's Donate section.
