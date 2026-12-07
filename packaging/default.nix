@@ -80,7 +80,7 @@ pkgs.stdenv.mkDerivation {
     cp run.sh $d/
     cp -r scripts patches fsr4_shaders launcher $d/
     # FSR 4.1.1 models only with GOW3_PACKAGE_FSR411=1 (see above); otherwise run.sh finds them in
-    # the data directory (~/.local/share/gow3/fsr4_411).
+    # the data directory (~/.local/share/knack_pc/fsr4_411).
     if [ -d fsr4_411 ]; then
       ${pkgs.python3}/bin/python3 - <<'PY'
     import sys
@@ -113,7 +113,7 @@ pkgs.stdenv.mkDerivation {
       --set PYTHON ${pkgs.python3}/bin/python3 \
       --set GOW3_BUNDLED_VK_DRIVER_FILES ${icds} \
       --prefix PATH : ${lib.makeBinPath [ pkgs.bash pkgs.coreutils ]} \
-      --run 'export GOW3_DATA_DIR=''${GOW3_DATA_DIR:-''${XDG_DATA_HOME:-$HOME/.local/share}/gow3}; mkdir -p "$GOW3_DATA_DIR"'
+      --run 'export GOW3_DATA_DIR=''${GOW3_DATA_DIR:-''${XDG_DATA_HOME:-$HOME/.local/share}/knack_pc}; mkdir -p "$GOW3_DATA_DIR"'
   '';
   meta.mainProgram = "gow3";
 }
