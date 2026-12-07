@@ -7,7 +7,26 @@ here=$(dirname -- "$(readlink -f -- "$0")")
 share=$here/usr/share/gow3
 
 export LD_LIBRARY_PATH="$here/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export GOW3_DATA_DIR=${GOW3_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gow3}
+# Each port has its own data folder. WipEout and Knack both used .../gow3 and mixed their settings,
+# saves and builds (knack_pc #30). The first start copies the old folder, without the build output
+# and the driver links (the launcher makes them again); the old folder stays for the other port.
+copy_old_data() {  # old folder, new folder
+    local part=$2.copying item
+    rm -rf -- "$part" && mkdir -p -- "$part" || return 1
+    for item in "$1"/* "$1"/.[!.]*; do
+        [[ -e $item ]] || continue
+        case ${item##*/} in out | vulkan) continue ;; esac
+        cp -a -- "$item" "$part/" || return 1
+    done
+    mv -- "$part" "$2"
+}
+data_home=${XDG_DATA_HOME:-$HOME/.local/share}
+if [[ -z ${GOW3_DATA_DIR:-} ]]; then
+    export GOW3_DATA_DIR=$data_home/knack_pc
+    if [[ ! -e $GOW3_DATA_DIR && -d $data_home/gow3 ]]; then
+        copy_old_data "$data_home/gow3" "$GOW3_DATA_DIR" || echo "Could not copy $data_home/gow3: starting with new settings" >&2
+    fi
+fi
 mkdir -p "$GOW3_DATA_DIR"
 
 # The bundled OpenSSL comes from the build system (Ubuntu) and looks for certificates in /usr/lib/ssl,
