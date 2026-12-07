@@ -2347,12 +2347,9 @@ class Launcher:
             show()
             return holder
 
-        # The in-game icons first, then the device: its section is shown, the other hidden (show_device).
+        # The device section is shown, the other hidden (show_device). No in-game button icons option:
+        # it patches WipEout's R_UI.WAD, and Knack has no WAD files (#32).
         page = f
-        self.row(page, _('In-game button icons'), self.choice(page, 'glyph_style', 'app', GLYPH_STYLES),
-                 hint=_('Replaces the PlayStation button icons inside the game with the ones of your controller. '
-                        'Works on a copy of two game files in the port\'s data folder (about 70 MB); your game folder '
-                        'is never changed. Applied when the game starts.'))
         saved_device = self.app.get('controls_device')
         self.device = tk.StringVar(value=saved_device if saved_device in dict(CONTROL_DEVICES) else 'keyboard')
         self.device_chosen = saved_device in dict(CONTROL_DEVICES)
