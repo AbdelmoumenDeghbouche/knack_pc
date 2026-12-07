@@ -275,5 +275,23 @@ class SupportPopupTest(LauncherOverTemporaryFiles):
             self.assertIsNone(self.app.support_close)
 
 
+class SendRequestTest(unittest.TestCase):
+    def test_a_request_goes_to_the_channel_as_one_embed_without_mentions(self):
+        sent = []
+
+        def opener(request, timeout):
+            sent.append(request)
+            return mock.MagicMock()
+        launcher.send_request('Add a key for the song skip @everyone', 'Ko-fi: Alex', opener=opener)
+        import json
+        body = json.loads(sent[0].data)
+        self.assertEqual(sent[0].full_url, launcher.REQUESTS_HOOK)
+        self.assertTrue(launcher.REQUESTS_HOOK.startswith('https://discord.com/api/webhooks/'))
+        self.assertEqual(body['allowed_mentions'], {'parse': []})
+        self.assertEqual(body['embeds'][0]['description'], 'Add a key for the song skip @everyone')
+        self.assertEqual(body['embeds'][0]['fields'], [{'name': 'Contact', 'value': 'Ko-fi: Alex'}])
+        self.assertNotIn('urllib', sent[0].get_header('User-agent'))
+
+
 if __name__ == '__main__':
     unittest.main()
