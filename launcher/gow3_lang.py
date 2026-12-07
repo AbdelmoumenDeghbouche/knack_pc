@@ -1477,6 +1477,66 @@ EXTRA['es'].update({
     'Close': 'Cerrar',
 })
 
+# The support box: thanks and the request field.
+EXTRA['pt'].update({
+    'Thank you to everyone who has donated. You are the reason I keep working on this port and pushing it forward, even with a busy schedule.':
+        'Obrigado a todos que já doaram. Vocês são o motivo de eu continuar trabalhando neste port e levando ele adiante, mesmo com a agenda cheia.',
+    'Request a feature or report a bug':
+        'Peça um recurso ou relate um bug',
+    'Donors first, and everyone is welcome: ask for a feature, or tell me about a bug you could not report on GitHub. It comes straight to me.':
+        'Quem doou vem primeiro, mas todos são bem-vindos: peça um recurso ou conte sobre um bug que você não conseguiu relatar no GitHub. A mensagem chega direto para mim.',
+    'Your name or contact (optional; donors: the name you gave)':
+        'Seu nome ou contato (opcional; quem doou: o nome que usou)',
+    'Send request':
+        'Enviar pedido',
+    'Write your request first.':
+        'Escreva seu pedido primeiro.',
+    'Sending…':
+        'Enviando…',
+    'Could not send it ({}). Try again later.':
+        'Não foi possível enviar ({}). Tente de novo mais tarde.',
+    'Sent. Thank you!':
+        'Enviado. Obrigado!',
+})
+
+EXTRA['es'].update({
+    'Thank you to everyone who has donated. You are the reason I keep working on this port and pushing it forward, even with a busy schedule.':
+        'Gracias a todos los que ya donaron. Ustedes son la razón por la que sigo trabajando en este port y mejorándolo, incluso con una agenda muy ocupada.',
+    'Request a feature or report a bug':
+        'Pide una función o reporta un error',
+    'Donors first, and everyone is welcome: ask for a feature, or tell me about a bug you could not report on GitHub. It comes straight to me.':
+        'Primero quienes donaron, pero todos son bienvenidos: pide una función o cuéntame un error que no pudiste reportar en GitHub. El mensaje me llega directamente.',
+    'Your name or contact (optional; donors: the name you gave)':
+        'Tu nombre o contacto (opcional; si donaste: el nombre que usaste)',
+    'Send request':
+        'Enviar solicitud',
+    'Write your request first.':
+        'Escribe tu solicitud primero.',
+    'Sending…':
+        'Enviando…',
+    'Could not send it ({}). Try again later.':
+        'No se pudo enviar ({}). Inténtalo más tarde.',
+    'Sent. Thank you!':
+        'Enviado. ¡Gracias!',
+})
+
+# Co-op and the launcher's gamepad switch.
+EXTRA['pt'].update({
+    'Co-op: a second gamepad plays as player 2 (Robo Knack), with the same gamepad mapping.':
+        'Cooperativo: um segundo controle joga como jogador 2 (Robo Knack), com o mesmo mapeamento.',
+    'Control the launcher with a gamepad': 'Controlar o launcher com um controle',
+    'Off: the controller does nothing in the launcher (for example while it moves the mouse).':
+        'Desligado: o controle não faz nada no launcher (por exemplo, enquanto ele move o mouse).',
+})
+
+EXTRA['es'].update({
+    'Co-op: a second gamepad plays as player 2 (Robo Knack), with the same gamepad mapping.':
+        'Cooperativo: un segundo mando juega como jugador 2 (Robo Knack), con la misma asignación.',
+    'Control the launcher with a gamepad': 'Controlar el launcher con un mando',
+    'Off: the controller does nothing in the launcher (for example while it moves the mouse).':
+        'Desactivado: el mando no hace nada en el launcher (por ejemplo, mientras mueve el ratón).',
+})
+
 _tables = {}
 
 
