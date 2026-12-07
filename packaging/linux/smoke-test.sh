@@ -33,10 +33,13 @@ fi
 echo "OK: the launcher stayed open"
 # #33: HTTPS from the launcher (update check, requests). The bundled OpenSSL alone, then through AppRun.
 cat > "$work/https.py" <<'PY'
-import ssl, urllib.request
+import ssl, urllib.error, urllib.request
 print('OpenSSL looks in', ssl.get_default_verify_paths().openssl_cafile)
-urllib.request.urlopen(urllib.request.Request('https://api.github.com/', headers={'User-Agent': 'smoke-test'}),
-                       timeout=30).close()
+try:
+    urllib.request.urlopen(urllib.request.Request('https://github.com/', method='HEAD',
+                                                  headers={'User-Agent': 'smoke-test'}), timeout=30).close()
+except urllib.error.HTTPError as answer:  # any HTTP answer: the certificate check passed (a rate limit is no failure)
+    print('HTTP', answer.code)
 print('OK: HTTPS works')
 PY
 squashfs-root/usr/share/gow3/gow3-launcher --script "$work/https.py" 2>&1 | tail -2 || true
