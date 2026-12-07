@@ -10,5 +10,14 @@ export LD_LIBRARY_PATH="$here/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export GOW3_DATA_DIR=${GOW3_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/gow3}
 mkdir -p "$GOW3_DATA_DIR"
 
+# The bundled OpenSSL comes from the build system (Ubuntu) and looks for certificates in /usr/lib/ssl,
+# which SteamOS, Arch, Fedora and openSUSE do not have: every HTTPS request failed there, and the
+# update check said nothing (#33).
+if [[ -z ${SSL_CERT_FILE:-} ]]; then
+    for certs in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt /etc/ssl/ca-bundle.pem                  /etc/ssl/cert.pem; do
+        [[ -f $certs ]] && { export SSL_CERT_FILE=$certs; break; }
+    done
+fi
+
 cd -- "$share"
 exec "$share/gow3-launcher" "$@"
