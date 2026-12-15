@@ -530,7 +530,7 @@ APP_DEFAULTS = {'ui_language': 'en', 'ui_scale': 'auto', 'game_dir': os.environ.
                 'gpu_id': '', 'partial_height_views': True, 'background_warmup': True, 'parallel_warmup': True, 'pipeline_binary_cache': True,
                 'perf_diag': False, 'frame_capture_key': False, 'frame_stats': False, 'gpu_profile': False,
                 'vk_validation': False, 'close_on_play': False, 'discord_rpc': False,
-                'update_popup': True, 'launcher_gamepad': True, 'game_patches': {}, 'controls': {}, 'pad_style': 'playstation',
+                'update_popup': True, 'support_popup': True, 'launcher_gamepad': True, 'game_patches': {}, 'controls': {}, 'pad_style': 'playstation',
                 'controls_layout': 2,
                 'glyph_style': 'off'}
 
@@ -1756,15 +1756,25 @@ class Launcher:
 
     def support_popup(self):
         """The support box over the launcher at every start: Ko-fi and PayPal. It holds the window
-        until Close, Escape or the window's X closes it; the next start shows it again."""
+        until Close, Escape or the window's X closes it; the next start shows it again, unless
+        "Don't show this again" was ticked (support_popup, on the Advanced page too)."""
         tk, ttk = self.tk, self.ttk
         win = tk.Toplevel(self.root, bg=PANEL)
         win.title(APP_NAME)
         win.transient(self.root)
         win.resizable(False, False)
 
+        hide = tk.BooleanVar(win, value=False)
+
         def close(_event=None):
             self.support_close = None
+            if hide.get():  # saved now, alone: the box held the launcher, so nothing else changed
+                self.var('support_popup', 'app').set(False)
+                self.app['support_popup'] = self.saved['app']['support_popup'] = False
+                settings = load_json(CONFIG_FILE, {})
+                settings['support_popup'] = False
+                with contextlib.suppress(OSError):
+                    atomic_write(CONFIG_FILE, json.dumps(settings, indent=2, ensure_ascii=False))
             win.destroy()
         self.support_close = close
         win.protocol('WM_DELETE_WINDOW', close)
@@ -1853,6 +1863,7 @@ class Launcher:
         bottom = tk.Frame(win, bg=PANEL)
         bottom.pack(fill='x', padx=pad, pady=(self.px(12), self.px(20)))
         ttk.Button(bottom, text=_('Close', 'Закрыть'), command=close).pack(side='right')
+        ttk.Checkbutton(bottom, text=_("Don't show this again", 'Больше не показывать'), variable=hide).pack(side='left')
         send = ttk.Button(bottom, text=_('Send request', 'Отправить'))
         send.pack(side='right', padx=(0, self.px(8)))
         status = tk.Label(bottom, text='', bg=PANEL, fg=MUTED, font=self.font(UI_FONT, 9), wraplength=self.px(300),
@@ -2584,6 +2595,8 @@ class Launcher:
         if can_update():
             self.check(f, 'update_popup', 'app', _('Check for updates when the launcher opens',
                                                     'Проверять обновления при открытии лаунчера'))
+        self.check(f, 'support_popup', 'app', _('Show the support box when the launcher opens',
+                                                 'Показывать окно поддержки при открытии лаунчера'))
         self.check(f, 'launcher_gamepad', 'app', _('Control the launcher with a gamepad'),
                    _('Off: the controller does nothing in the launcher (for example while it moves the mouse).'))
         holder = ttk.Frame(f)
@@ -3640,7 +3653,8 @@ def main():
         root.destroy()
         return 1
     app = Launcher(root, tk, ttk, filedialog, messagebox)
-    root.after(300, app.support_popup)
+    if app.app['support_popup']:
+        root.after(300, app.support_popup)
     root.mainloop()
 
 

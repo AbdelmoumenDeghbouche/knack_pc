@@ -1536,6 +1536,14 @@ EXTRA['es'].update({
     'Off: the controller does nothing in the launcher (for example while it moves the mouse).':
         'Desactivado: el mando no hace nada en el launcher (por ejemplo, mientras mueve el ratón).',
 })
+EXTRA['pt'].update({
+    "Don't show this again": 'Não mostrar novamente',
+    'Show the support box when the launcher opens': 'Mostrar a janela de apoio ao abrir o launcher',
+})
+EXTRA['es'].update({
+    "Don't show this again": 'No volver a mostrar',
+    'Show the support box when the launcher opens': 'Mostrar la ventana de apoyo al abrir el launcher',
+})
 
 _tables = {}
 
